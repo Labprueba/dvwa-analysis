@@ -20,3 +20,8 @@ jobs:
     steps:
       - name: Escaneo Docker con Trivy
         run: docker run --rm aquasec/trivy image python:3.9
+  dependencias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Analisis de dependencias run: pip install safety && safety check
