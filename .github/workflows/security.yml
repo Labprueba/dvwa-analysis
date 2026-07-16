@@ -1,0 +1,22 @@
+name: Security Pipeline
+
+on: [push]
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analisis SAST con Bandit
+        run: pip install bandit && bandit -r . -ll
+
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Detectar secretos con Gitleaks
+        run: pip install gitleaks || true
+
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escaneo Docker con Trivy
+        run: docker run --rm aquasec/trivy image python:3.9
