@@ -23,5 +23,5 @@ jobs:
   dependencias:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Analisis de dependencias run: pip install safety && safety check
+      - name: Analisis de dependencias
+        run: pip install safety && safety check
